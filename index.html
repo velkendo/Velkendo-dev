@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velkendo — Interactive Web & UI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070907;
+      --bg-card: #111311;
+      --bg-card-hover: #171a17;
+      --border: #242924;
+      --text: #f3f5f3;
+      --text-muted: #9aa39a;
+      --accent: #dcf889;
+      --accent-dark: #0b0e0b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 7, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
+    }
+
+    .logo-badge {
+      background: var(--accent);
+      color: var(--accent-dark);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #090b09;
+      width: 100%;
+      padding: 14px 20px;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: #3f483f;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 40px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      max-width: 780px;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      padding: 20px 0 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .stat span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Previewer Box */
+    .previewer {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .previewer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .previewer-top small {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-accent {
+      background: rgba(220, 248, 137, 0.14);
+      border-color: rgba(220, 248, 137, 0.35);
+      color: var(--accent);
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #0a0c0a;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .preview-panel {
+      background: #0c0e0c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .panel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .preview-panel h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .preview-panel p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: #d3dbd3;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+      line-height: 1.15;
+      max-width: 520px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 380px;
+      font-size: 0.95rem;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: #3f483f;
+    }
+
+    .card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(220, 248, 137, 0.2);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .num-pill {
+      width: 34px;
+      height: 30px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #1b1f1b;
+      color: var(--text);
+    }
+
+    .card.active .num-pill {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Active Breakdown */
+    .breakdown {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .breakdown h3 {
+      font-size: 1.4rem;
+      margin: 10px 0;
+    }
+
+    .breakdown p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Pricing */
+    .toggle-wrap {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .price {
+      font-size: 2.3rem;
+      font-weight: 800;
+      margin: 12px 0 4px;
+    }
+
+    .price span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #101310;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .modal h3 {
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      color: #c8d0c8;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: #080a08;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .tab-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-badge">V/</span>
+        <span>VELKENDO.</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#packages">Packages</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openModal('Request Preview')">Request Preview</button>
+        <button class="btn btn-primary" onclick="openModal('Start Project')">Start Project</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <span class="eyebrow">Velkendo · Fast Previews &amp; Clean Production Code</span>
+      <h1>Sharp web builds &amp; UI fixes that convert on sight.</h1>
+      <p>
+        Velkendo crafts responsive landing pages, interactive product interfaces, and surgical layout/bug fixes—tested across mobile and desktop with zero fluff or bloated timelines.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openModal('Free Preview')">Get a Free Preview &rarr;</button>
+        <a href="#services" class="btn btn-outline">Explore Capabilities</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <h3>24–48h</h3>
+          <span>Focused turnarounds</span>
+        </div>
+        <div class="stat">
+          <h3>100%</h3>
+          <span>Mobile &amp; layout audited</span>
+        </div>
+        <div class="stat">
+          <h3>Direct</h3>
+          <span>Clear scope &amp; handoff</span>
+        </div>
+      </div>
+
+      <!-- Live Scope Previewer -->
+      <div class="previewer">
+        <div class="previewer-top">
+          <div>
+            <small>Live Scope Previewer</small>
+            <strong>Pick a focus to inspect</strong>
+          </div>
+          <span class="badge">Interactive</span>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab(0, this)">Landing UI</button>
+          <button class="tab-btn" onclick="switchTab(1, this)">UI / CSS Fix</button>
+          <button class="tab-btn" onclick="switchTab(2, this)">Web App UI</button>
+        </div>
+
+        <div class="preview-panel" id="previewPanel">
+          <div class="panel-meta">
+            <span class="badge badge-accent" id="pvTag">High-Contrast Conversion</span>
+            <span id="pvEst">Est: 1–2 Days</span>
+          </div>
+          <h3 id="pvTitle">Conversion-Focused Product &amp; Service Pages</h3>
+          <p id="pvDesc">
+            Structured visual hierarchy, crisp typography, responsive grids, and clear action triggers designed to turn visitors into real inquiries.
+          </p>
+          <ul class="check-list" id="pvList">
+            <li>+ Responsive breakpoints for phone, tablet &amp; desktop</li>
+            <li>+ Clean semantic markup &amp; fast asset loading</li>
+            <li>+ Interactive states, forms &amp; smooth navigation</li>
+          </ul>
+          <button class="btn btn-white" id="pvBtn" onclick="openModal('Landing Page Sprint')">
+            Book Landing Page Sprint &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Core Capabilities</span>
+          <h2>Click any service card to inspect &amp; select</h2>
+        </div>
+        <p>Every engagement starts with a clear deliverable list and a visual preview so you know exactly what is being built.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card active" onclick="selectService(0, this)">
+          <div class="card-top">
+            <span class="num-pill">01</span>
+            <span class="badge badge-accent">Selected</span>
+          </div>
+          <h3>Landing Pages &amp; Sites</h3>
+          <p>Crisp, high-contrast marketing pages, business showcases, and multi-section web builds engineered for clarity and speed.</p>
+          <div class="card-foot">
+            <span>Inspect deliverables</span>
+            <span>View details &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card" onclick="selectService(1, this)">
+          <div class="card-top">
+            <span class="num-pill">02</span>
+            <span class="badge">Fast Fix</span>
+          </div>
+          <h3>Layout, Mobile &amp; Bug Fixes</h3>
+          <p>Fix broken mobile views, overlapping sections, misaligned grids, non-working buttons, and clunky UI polish fast.</p>
+          <div class="card-foot">
+            <span>Inspect deliverables</span>
+            <span>View details &rarr;</span>
+          </div>
+        </div>
+
+        <div class="card" onclick="selectService(2, this)">
+          <div class="card-top">
+            <span class="num-pill">03</span>
+            <span class="badge">Interactive</span>
+          </div>
+          <h3>Interactive Flows &amp; Dashboards</h3>
+          <p>Drawers, modals, live pricing toggles, interactive cards, filterable panels, and clean state feedback that feels responsive.</p>
+          <div class="card-foot">
+            <span>Inspect deliverables</span>
+            <span>View details &rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown" id="serviceBreakdown">
+        <span class="eyebrow">Active Service Breakdown</span>
+        <span class="badge" id="bdLabel" style="margin-left: 8px;">Landing Pages &amp; Sites</span>
+        <h3 id="bdTitle">Built to look sharp on every screen and guide users to take action</h3>
+        <p id="bdDesc">
+          Includes hero section architecture, interactive feature modules, responsive spacing, and direct inquiry capture—delivered as clean, maintainable code.
+        </p>
+        <div class="pill-row" id="bdPills">
+          <span class="badge">Responsive Layout</span>
+          <span class="badge">Working CTAs &amp; Modals</span>
+          <span class="badge">Clean Code Handoff</span>
+        </div>
+        <button class="btn btn-primary" id="bdBtn" onclick="openModal('Landing Page Sprint')">
+          Request Landing Page Sprint &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">How Velkendo Executes</span>
+          <h2>Three straightforward steps from idea to live build</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="cursor: default;">
+          <span class="eyebrow">Step 01</span>
+          <h3>Share Exact Goal</h3>
+          <p>Tell us what page you need built or what layout/button/UI issue is slowing your site down—no complicated briefs required.</p>
+        </div>
+        <div class="card" style="cursor: default;">
+          <span class="eyebrow">Step 02</span>
+          <h3>Review Working Preview</h3>
+          <p>We build and test interactive sections, responsive views, and clean visual contrast so you can inspect the real behavior early.</p>
+        </div>
+        <div class="card" style="cursor: default;">
+          <span class="eyebrow">Step 03</span>
+          <h3>Polish &amp; Ship Cleanly</h3>
+          <p>Final refinements across desktop and mobile viewports, verified interactive states, and clean handoff ready for immediate use.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Transparent Packages</span>
+          <h2>Flexible tiers for fast fixes or full builds</h2>
+        </div>
+        <div class="toggle-wrap">
+          <button class="tab-btn active" id="fixedBtn" onclick="setPricing('fixed')">Fixed Sprint</button>
+          <button class="tab-btn" id="careBtn" onclick="setPricing('care')">Priority Care (Save 15%)</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="cursor: default;">
+          <h3>Quick UI Fix</h3>
+          <span class="badge">Same-Day / 24h</span>
+          <div class="price" id="p1">$49 <span>one-time fix</span></div>
+          <p>Ideal for fixing broken mobile layouts, spacing glitches, non-working buttons, or visual polish on an existing page.</p>
+          <ul 
